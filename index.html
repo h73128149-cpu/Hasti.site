@@ -83,6 +83,58 @@ footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;colo
 @media(max-width:850px){header{top:8px}.hero{grid-template-columns:1fr;padding-top:115px;text-align:center}.hero-copy{margin:auto}.hero-actions,.hero-meta{justify-content:center}.stage{height:420px;grid-row:1}.planet{width:220px}.halo{width:340px}.tag-a{right:4%}.tag-b{left:3%}.tag-c{left:4%}.fortune-wrap,.music-layout{grid-template-columns:1fr}.fortune-intro{min-height:220px}.section-head{align-items:start;flex-direction:column}.gallery{grid-template-rows:190px 150px 150px}.gallery-tile:first-child{grid-row:span 2}.gallery-tile:last-child{grid-column:span 2}.journal-grid{grid-template-columns:1fr}}
 @media(max-width:560px){main{width:calc(100% - 25px)}header{width:calc(100% - 16px);padding:7px 8px}.brand{font-size:13px;letter-spacing:2px}.brand-mark{width:30px;height:30px}nav button{font-size:9px;padding:8px 5px}.nav-action{font-size:0;padding:8px}.nav-action:after{content:"↪";font-size:13px}.hero{padding-top:100px}h1,.hero h2{letter-spacing:-2px}.stage{height:340px}.planet{width:185px}.planet-symbol{font-size:68px}.halo{width:285px}.orbit-tag{font-size:8px;padding:7px 9px}.hero-meta{gap:15px}.section{padding:65px 0}.tarot-grid{gap:7px}.tarot{min-height:165px}.tarot .sigil{font-size:37px}.cards-area{padding:13px}.feature-grid{grid-template-columns:1fr}.feature{min-height:145px}.gallery{grid-template-rows:155px 120px 120px;gap:8px}.note-panel,.mood-panel,.player{padding:16px}.login-orbit{width:290px;height:290px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* MOBILE STABILITY PATCH: prevent viewport jitter, horizontal overflow and heavy effects */
+html{scroll-behavior:auto;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+img,canvas,svg{max-width:100%}
+#app,main,.section,.hero{min-width:0;max-width:100%}
+@media(max-width:700px){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .aurora{inset:0;filter:none;opacity:.55;transform:none!important;background:radial-gradient(ellipse at 18% 20%,#8a50ff20,transparent 42%),radial-gradient(ellipse at 80% 30%,#ff58bd16,transparent 42%)}
+  .grain{display:none}
+  #stars{opacity:.42}
+  header{top:max(6px,env(safe-area-inset-top));left:8px;right:8px;transform:none;width:auto;max-width:none;padding:6px 8px;gap:7px;border-radius:15px;backdrop-filter:none;background:#0d0a19f2}
+  header nav{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  header nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;padding:9px 8px;font-size:10px}
+  .brand{flex:0 0 auto;font-size:12px;letter-spacing:1px;gap:5px}
+  .brand-mark{width:27px;height:27px;border-radius:9px}
+  .nav-action{flex:0 0 auto;padding:8px 7px}
+  main{width:calc(100% - 28px);overflow:clip}
+  .hero{min-height:0;min-height:calc(100svh - 55px);padding:94px 0 34px;gap:8px;grid-template-columns:minmax(0,1fr);}
+  .hero h2{font-size:clamp(43px,12vw,64px);line-height:1.16;letter-spacing:-1.5px}
+  .hero-copy{font-size:13px;line-height:2;max-width:100%}
+  .stage{height:245px;min-width:0;grid-row:auto;overflow:hidden}
+  .planet{width:150px;animation:none!important}
+  .planet-symbol{font-size:58px}
+  .halo{width:220px;animation:none!important;transform:rotateX(67deg)}
+  .orbit-tag{font-size:8px;padding:6px 8px;backdrop-filter:none}
+  .tag-a{top:8%;right:2%}.tag-b{bottom:8%;left:2%}.tag-c{top:12%;left:2%}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .hero-actions button{width:100%;min-height:46px}
+  .hero-meta{gap:12px;justify-content:space-around;flex-wrap:wrap}
+  .section{padding:52px 0}
+  .glass{backdrop-filter:none;border-radius:18px}
+  .tarot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tarot{min-width:0;min-height:155px;padding:10px 4px;transform:none!important}
+  .tarot .sigil{width:58px;height:58px;font-size:34px}
+  #gallery.gallery-page{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:100dvh;padding:calc(66px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .gallery-page-inner{width:calc(100% - 24px);min-width:0}
+  .gallery-hero{overflow:hidden;border-radius:19px}
+  .gallery-orbit-art{overflow:hidden}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(125px,39vw,170px);gap:8px}
+  .gallery-card{min-width:0;border-radius:13px;transform:none!important;box-shadow:none!important}
+  .gallery-card img{transform:none!important;filter:none}
+  .gallery-card.wide{grid-column:span 2}
+  .gallery-card.tall{grid-row:span 2}
+  .gallery-toolbar{gap:12px}
+  .gallery-filters{width:100%}
+  .gallery-filter{flex:1}
+  .login-screen,.login-card{max-width:100%;}
+  .login-card{backdrop-filter:none}
+}
+@media(hover:none){.gallery-card:hover,.tarot:hover,.login-btn:hover,.primary:hover{transform:none!important;box-shadow:inherit}}
 </style>
 </head>
 <body>
@@ -118,7 +170,7 @@ footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;colo
     <div class="eyebrow"><i class="live-dot"></i> YOUR PERSONAL UNIVERSE · EST. IN DREAMS</div>
     <h2>فراتر از<br><span class="gradient">تصور تو.</span></h2>
     <p class="hero-copy">به دنیایی خوش اومدی که برای معمولی بودن ساخته نشده. اینجا هر ستاره یه رازه، هر قاب یه خاطره‌ست و قصه‌ی اصلی… قصه‌ی خود توئه. نفس عمیق بکش؛ به جهان خودت خوش اومدی.</p>
-    <div class="hero-actions"><button class="primary" data-scroll="oracle">✨ پیام امروز من</button><button class="ghost" data-page="gallery">ورود به گالری اختصاصی ↗</button></div>
+    <div class="hero-actions"><button class="primary" data-scroll="oracle">✨ پیام امروز من</button><button class="ghost" data-page="gallery">کشف ۱۲ قاب از خاطره‌هام ✧</button></div>
     <div class="hero-meta"><div><b>∞</b>بی‌نهایت احتمال</div><div><b>01</b>جهان اختصاصی</div><div><b>✧</b>فقط برای تو</div></div>
   </div>
   <div class="stage"><div class="halo"></div><div class="planet"><span class="planet-symbol">✧</span></div><div class="orbit-tag tag-a">✦ یک اتفاق قشنگ نزدیکه</div><div class="orbit-tag tag-b">☾ به ندای قلبت گوش کن</div><div class="orbit-tag tag-c">✧ تو خودِ جادویی</div></div>
@@ -249,7 +301,7 @@ $('#logoutBtn').addEventListener('click',async()=>{if(sb)await sb.auth.signOut()
 
 // Animated starfield
 const canvas=$('#stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2);w=canvas.width=innerWidth*d;h=canvas.height=innerHeight*d;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(190,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.008+.002,d}))}
+function resize(){const d=Math.min(devicePixelRatio||1,innerWidth<700?1:2);w=canvas.width=innerWidth*d;h=canvas.height=innerHeight*d;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(innerWidth<700?55:190,Math.floor(innerWidth/(innerWidth<700?9:6)))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.008+.002,d}))}
 function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<.15)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.d,0,Math.PI*2);ctx.fillStyle=`rgba(231,211,255,${p.a})`;ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
 
 // Navigation and scroll reveals
