@@ -322,6 +322,7 @@ img,video,canvas,svg{max-width:100%}
 </div>
 <div id="toast"></div><div id="lightbox"><button id="closeLightbox">×</button><img src="" alt="نمایش عکس"></div>
 
+<script src="./daily-memory.js"></script>
 <script>
 const SUPABASE_URL='https://aqdmhnukhdharxpsocgb.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_ABSjrER3j-5lrsRbWpVkcg_WGjlDIwN';
@@ -331,8 +332,24 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let currentUser=null, selectedMood='';
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function friendlyError(e){return e?.message||'مشکلی پیش اومد. دوباره امتحان کن.'}
-function showApp(user){currentUser=user;$('#loginScreen').classList.add('hidden');$('#app').classList.add('ready');$('#profileName').textContent=user?.email?.split('@')[0]||'مسافر این جهان';loadNotes();loadMoods()}
-function showLogin(){ $('#app').classList.remove('ready');$('#loginScreen').classList.remove('hidden') }
+function showApp(user){
+  currentUser=user;
+  window.hastiSupabase=sb;
+  window.hastiCurrentUser=user;
+  $('#loginScreen').classList.add('hidden');
+  $('#app').classList.add('ready');
+  $('#profileName').textContent=user?.email?.split('@')[0]||'مسافر این جهان';
+  loadNotes();
+  loadMoods();
+  if(window.openDailyGate) window.openDailyGate();
+}
+function showLogin(){
+  currentUser=null;
+  window.hastiCurrentUser=null;
+  if(window.hastiHideDailyGate) window.hastiHideDailyGate();
+  $('#app').classList.remove('ready');
+  $('#loginScreen').classList.remove('hidden');
+}
 async function initAuth(){
   const savedEmail=localStorage.getItem('hasti-email');if(savedEmail)$('#email').value=savedEmail;
   if(!sb){$('#loginError').textContent='کتابخانه اتصال بارگذاری نشد. اینترنت یا دسترسی به CDN را بررسی کن.';return}
