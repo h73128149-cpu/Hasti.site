@@ -1,4 +1,3 @@
-
 /* HASTI Daily Memory Gate
    Requires:
    window.hastiSupabase
@@ -9,7 +8,7 @@
 
   const ADMIN_ID = 'e9b1236b-aa5e-4893-bb9f-0189c1352ff3';
   const TABLE = 'daily_memories';
-  const BUCKET = 'daily-voice';
+  const BUCKET = 'H.H';
 
   let recorder = null;
   let audioChunks = [];
@@ -17,6 +16,8 @@
   let audioStream = null;
   let todayEntry = null;
   let checking = false;
+  let opening = false;
+  let saving = false;
   let lastCheckedDate = '';
 
   const $ = (selector) => document.querySelector(selector);
@@ -248,15 +249,20 @@
       }
 
       @media(max-width:600px) {
-        #hastiDailyGate { padding:8px; }
+        #hastiDailyGate {
+          padding:8px;
+        }
+
         .hd-card {
           max-height:calc(100dvh - 16px);
           border-radius:17px;
         }
+
         .hd-star {
           width:38px;
           height:38px;
         }
+
         #hdAdminShortcut {
           bottom:10px;
           right:10px;
@@ -413,7 +419,9 @@
     const client = sb();
     const current = user();
 
-    if (!client || !current) return;
+    if (!client || !current || opening) return;
+
+    opening = true;
 
     buildGate();
     setGate(true);
@@ -464,6 +472,8 @@
 
       $('#hdStatus').textContent =
         'اتصال به جدول خاطرات را در Supabase بررسی کن.';
+    } finally {
+      opening = false;
     }
   }
 
@@ -544,8 +554,13 @@
       return notify('ابتدا وارد حساب کاربری شو.');
     }
 
+    if (saving) return;
+
     if (recorder && recorder.state !== 'inactive') {
-      stopRecording();
+      await new Promise(resolve => {
+        recorder.addEventListener('stop', resolve, { once: true });
+        stopRecording();
+      });
     }
 
     const content = $('#hdContent').value.trim();
@@ -555,6 +570,7 @@
     }
 
     const saveButton = $('#hdSave');
+    saving = true;
 
     saveButton.disabled = true;
     saveButton.textContent = 'در حال ذخیره…';
@@ -569,7 +585,7 @@
           audioBlob.type.includes('mp4') ? 'm4a' : 'webm';
 
         const path =
-          `${current.id}/${localDate()}-${Date.now()}.${extension}`;
+          `daily-voice/${current.id}/${localDate()}-${Date.now()}.${extension}`;
 
         const { data, error } = await client.storage
           .from(BUCKET)
@@ -628,6 +644,8 @@
         error.message || String(error);
 
       notify('ذخیره انجام نشد: ' + (error.message || error));
+    } finally {
+      saving = false;
     }
   }
 
@@ -747,6 +765,17 @@
   }
 
   function hideGateForLogout() {
+    if (recorder && recorder.state !== 'inactive') {
+      try {
+        recorder.stop();
+      } catch (_) {}
+    }
+
+    audioStream?.getTracks().forEach(track => track.stop());
+    audioStream = null;
+    audioChunks = [];
+    audioBlob = null;
+
     if ($('#hastiDailyGate')) {
       $('#hastiDailyGate').classList.remove('open');
     }
