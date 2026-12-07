@@ -24,6 +24,62 @@ main{width:min(1160px,calc(100% - 36px));margin:auto}.hero{min-height:100vh;disp
 .journal-grid{display:grid;grid-template-columns:1fr .75fr;gap:16px}.note-panel,.mood-panel{padding:22px}.note-panel textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#09061188;color:#fff;padding:14px;outline:none;font-size:12px;line-height:2}.note-panel textarea:focus{border-color:#c98aff}.note-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.note-list{display:grid;gap:8px;margin-top:17px;max-height:300px;overflow:auto}.note{padding:12px 13px;background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;color:#d9cde5;font-size:11px;display:flex;justify-content:space-between;gap:12px;line-height:1.9}.note button{background:transparent;border:0;color:#ff8dbd;font-size:10px}.mood-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.mood{padding:13px 5px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;font-size:21px}.mood small{display:block;font-size:9px;color:var(--muted);margin-top:5px}.mood.selected{border-color:#ce9aff;background:#bd83ff1c;box-shadow:0 0 20px #a76bff20}.mood-history{display:grid;gap:8px}.mood-entry{display:flex;justify-content:space-between;padding:9px 11px;background:#ffffff07;border-radius:10px;font-size:10px;color:#cfc4dc}.profile-strip{display:flex;align-items:center;gap:13px;padding:16px 19px;margin-bottom:20px}.avatar{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#ff80cd,#9d83ff);color:#160b22;font-size:20px}.profile-strip b{font-size:12px}.profile-strip small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.profile-strip .spacer{flex:1}.status{font-size:9px;color:#8affce}.status:before{content:"";display:inline-block;width:6px;height:6px;background:#8affce;border-radius:50%;margin-left:6px}
 footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;color:#81758e;font-size:10px}footer b{font-family:"DM Sans";letter-spacing:3px;color:#e9d8ff}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);padding:11px 17px;border:1px solid #ffffff25;background:#1a1027ee;backdrop-filter:blur(15px);border-radius:13px;font-size:11px;opacity:0;pointer-events:none;transition:.35s;z-index:120;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0)}#lightbox{position:fixed;inset:0;z-index:90;background:#03020beF;display:none;place-items:center;padding:25px;backdrop-filter:blur(15px)}#lightbox.open{display:grid}#lightbox img{max-width:min(100%,1000px);max-height:85vh;border-radius:18px;box-shadow:0 20px 90px #000}#lightbox button{position:absolute;top:20px;left:20px;border:1px solid #ffffff33;background:#ffffff14;border-radius:50%;width:42px;height:42px;font-size:20px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+
+/* THE GALLERY IS A DESTINATION, NOT A HOMEPAGE STRIP */
+#gallery.gallery-page{display:none;position:fixed;inset:0;z-index:60;width:100%;max-width:none;margin:0;padding:94px 0 45px;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 82% 4%,#7138a52a,transparent 35%),radial-gradient(ellipse at 8% 35%,#275b8720,transparent 35%),#080712}
+#gallery.gallery-page.open{display:block;animation:galleryEnter .55s var(--ease)}
+@keyframes galleryEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gallery-page-inner{width:min(1160px,calc(100% - 38px));margin:auto}
+.gallery-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.gallery-back{border:1px solid #ffffff25;background:#ffffff0a;border-radius:12px;padding:10px 15px;color:#e9ddf8;font-size:11px;transition:.25s}
+.gallery-back:hover{background:#ffffff17;transform:translateX(3px)}
+.gallery-edition{font:10px "DM Sans";letter-spacing:2px;color:#81748f}
+.gallery-hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:290px;border:1px solid #ffffff14;border-radius:28px;padding:30px 38px;background:linear-gradient(115deg,#ffffff0a,#ffffff02),radial-gradient(circle at 75% 50%,#a65dff18,transparent 40%);overflow:hidden;position:relative}
+.gallery-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#a77aff08,transparent);transform:translateX(-100%);animation:sweep 8s infinite}
+@keyframes sweep{50%,100%{transform:translateX(100%)}}
+.gallery-hero h2{font-size:clamp(42px,6vw,75px);line-height:1.12;letter-spacing:-2px;margin:12px 0}
+.gallery-hero-copy p{max-width:470px;color:#aaa0bb;font-size:12px;line-height:2.2}
+.gallery-orbit-art{height:245px;position:relative;display:grid;place-items:center}
+.gallery-orbit-ring{position:absolute;width:210px;height:210px;border:1px solid #d5a5ff38;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 45px #a76bff12}
+.gallery-orbit-ring.ring-two{width:160px;height:160px;border-color:#83eaff4a;transform:rotateX(68deg) rotateZ(50deg)}
+.gallery-orbit-core{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;font-size:47px;color:#fff;background:radial-gradient(circle at 35% 30%,#fff,#e3a9ff 9%,#8056c7 38%,#171027 75%);box-shadow:0 0 55px #a76bff88,inset -15px -15px 25px #0008;animation:float 5s ease-in-out infinite}
+.gallery-float{position:absolute;border:1px solid #ffffff20;background:#100b20c9;backdrop-filter:blur(12px);border-radius:10px;padding:8px 11px;font:9px "DM Sans";letter-spacing:1px;color:#e8d8ff}
+.gf-one{top:22px;right:5%}.gf-two{bottom:22px;left:2%}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:32px 0 18px}
+.gallery-counter{display:flex;align-items:baseline;gap:9px}.gallery-counter b{font:34px "DM Sans";background:linear-gradient(120deg,#fff,#d5a0ff);-webkit-background-clip:text;color:transparent}.gallery-counter span{font-size:12px;color:#e6d9f3}
+.gallery-hint{font-size:10px;color:#82778f;margin-top:1px}
+.gallery-filters{display:flex;gap:7px}.gallery-filter{border:1px solid #ffffff1b;background:#ffffff07;color:#a99bb8;border-radius:12px;padding:9px 14px;font-size:10px;transition:.25s}.gallery-filter.active{border-color:#c68dff88;background:#ad77ff1c;color:#fff;box-shadow:0 0 22px #a76bff18}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:185px;grid-auto-flow:dense;gap:13px}
+.gallery-card{position:relative;overflow:hidden;border:1px solid #ffffff1a;border-radius:18px;background:#171023;isolation:isolate;cursor:zoom-in;transition:transform .35s,border-color .35s,box-shadow .35s}
+.gallery-card.tall{grid-row:span 2}.gallery-card.wide{grid-column:span 2}
+.gallery-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .9s var(--ease),filter .6s;filter:saturate(.83) contrast(1.02)}
+.gallery-card:hover{transform:translateY(-5px);border-color:#d6a5ff77;box-shadow:0 20px 50px #0008,0 0 25px #a76bff16;z-index:2}
+.gallery-card:hover img{transform:scale(1.08);filter:saturate(1.18) contrast(1.04)}
+.gallery-shade{position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#070711d9);pointer-events:none}
+.gallery-card-meta{position:absolute;bottom:15px;right:16px;left:50px;display:grid;gap:5px;pointer-events:none}
+.gallery-card-meta small{font:8px "DM Sans";letter-spacing:1.6px;color:#d9b8ff}
+.gallery-card-meta b{font:700 11px "DM Sans";letter-spacing:1.2px;color:white}
+.favorite-btn,.zoom-btn{position:absolute;top:11px;width:34px;height:34px;border-radius:11px;border:1px solid #ffffff35;background:#0806118c;backdrop-filter:blur(10px);color:#fff;font-size:18px;display:grid;place-items:center;transition:.25s;z-index:3}
+.favorite-btn{left:11px}.zoom-btn{right:11px;font-size:15px}
+.favorite-btn:hover,.zoom-btn:hover{background:#a76bffbb;transform:scale(1.08)}
+.favorite-btn.saved{color:#ff83c8;border-color:#ff83c877;background:#3a1733bb}
+.gallery-endnote{text-align:center;padding:45px 0 15px;color:#80748e;font:9px "DM Sans";letter-spacing:2px}
+.gallery-endnote span{color:#d39cff;margin:0 8px}.gallery-endnote p{font:11px Vazirmatn;color:#aaa0bb;letter-spacing:0;margin-top:10px}
+#galleryGrid:empty:after{content:"هنوز قابی نشان نشده؛ یک قلب از قاب‌ها انتخاب کن.";grid-column:1/-1;text-align:center;padding:55px;color:#a99bb8;font-size:12px}
+/* TAROT — ornate collectible card treatment */
+.tarot-grid{perspective:1200px;gap:15px}
+.tarot{min-height:245px;border:1px solid #dcb6ff66;border-radius:19px;background:radial-gradient(ellipse at 50% 20%,#8c68b8 0,#3b285d 38%,#171027 78%);box-shadow:inset 0 0 35px #d5a2ff13,0 13px 35px #0004;isolation:isolate}
+.tarot:before{inset:8px;border:1px solid #f3d9ff77;border-radius:13px;background:linear-gradient(135deg,#ffffff0c,transparent 35%,#ffffff06);box-shadow:inset 0 0 18px #f0caff0b}
+.tarot:after{content:"✧  ✦  ✧";top:18px;font-size:11px;letter-spacing:10px;color:#ffe4b9;text-shadow:0 0 15px #ffd9a8}
+.tarot .sigil{position:relative;z-index:1;width:90px;height:90px;border:1px solid #f4d7ff70;border-radius:50%;display:grid;place-items:center;font-size:51px;background:radial-gradient(circle,#fff2,#fff0 68%);box-shadow:0 0 28px #d99cff33,inset 0 0 20px #fff1;transition:transform .5s}
+.tarot small{position:relative;z-index:1;font:9px "DM Sans";letter-spacing:2px;color:#f1ddff}
+.tarot:hover{transform:translateY(-10px) rotateY(-9deg) rotateX(3deg);box-shadow:0 25px 55px #a65dff40,0 0 0 1px #e6bdff55;border-color:#f5d2ff}
+.tarot:hover .sigil{transform:rotate(12deg) scale(1.08);box-shadow:0 0 42px #f0b5ff77,inset 0 0 20px #fff2}
+.tarot.revealed{background:radial-gradient(ellipse at 50% 20%,#b58bd7,#51306d 42%,#1b112c 80%);border-color:#ffe0a6;box-shadow:0 0 45px #f1bdff44,inset 0 0 35px #ffe0a622}
+.tarot.revealed .sigil{color:#fff0c8;border-color:#ffe5b5;box-shadow:0 0 45px #ffdc9a88}
+@media(max-width:850px){.gallery-hero{grid-template-columns:1fr .7fr;padding:25px}.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:160px}.gallery-card.tall{grid-row:span 2}}
+@media(max-width:560px){#gallery.gallery-page{padding-top:76px}.gallery-page-inner{width:calc(100% - 22px)}.gallery-topline{margin-bottom:20px}.gallery-edition{font-size:7px;letter-spacing:1px}.gallery-hero{grid-template-columns:1fr;padding:23px 20px;min-height:0}.gallery-hero h2{font-size:48px}.gallery-hero-copy p{font-size:11px}.gallery-orbit-art{height:165px}.gallery-orbit-ring{width:150px;height:150px}.gallery-orbit-ring.ring-two{width:115px;height:115px}.gallery-orbit-core{width:75px;height:75px;font-size:34px}.gf-one{top:3px;right:12%}.gf-two{bottom:2px;left:7%}.gallery-toolbar{align-items:flex-start;flex-direction:column;margin:23px 0 14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.gallery-card.tall{grid-row:span 2}.gallery-card.wide{grid-column:span 2}.gallery-card-meta{right:11px;bottom:11px;left:38px}.gallery-card-meta b{font-size:9px}.gallery-card-meta small{font-size:7px}.favorite-btn,.zoom-btn{width:30px;height:30px;top:8px}.favorite-btn{left:8px}.zoom-btn{right:8px}.tarot{min-height:190px}.tarot .sigil{width:68px;height:68px;font-size:39px}}
+
 @media(max-width:850px){header{top:8px}.hero{grid-template-columns:1fr;padding-top:115px;text-align:center}.hero-copy{margin:auto}.hero-actions,.hero-meta{justify-content:center}.stage{height:420px;grid-row:1}.planet{width:220px}.halo{width:340px}.tag-a{right:4%}.tag-b{left:3%}.tag-c{left:4%}.fortune-wrap,.music-layout{grid-template-columns:1fr}.fortune-intro{min-height:220px}.section-head{align-items:start;flex-direction:column}.gallery{grid-template-rows:190px 150px 150px}.gallery-tile:first-child{grid-row:span 2}.gallery-tile:last-child{grid-column:span 2}.journal-grid{grid-template-columns:1fr}}
 @media(max-width:560px){main{width:calc(100% - 25px)}header{width:calc(100% - 16px);padding:7px 8px}.brand{font-size:13px;letter-spacing:2px}.brand-mark{width:30px;height:30px}nav button{font-size:9px;padding:8px 5px}.nav-action{font-size:0;padding:8px}.nav-action:after{content:"↪";font-size:13px}.hero{padding-top:100px}h1,.hero h2{letter-spacing:-2px}.stage{height:340px}.planet{width:185px}.planet-symbol{font-size:68px}.halo{width:285px}.orbit-tag{font-size:8px;padding:7px 9px}.hero-meta{gap:15px}.section{padding:65px 0}.tarot-grid{gap:7px}.tarot{min-height:165px}.tarot .sigil{font-size:37px}.cards-area{padding:13px}.feature-grid{grid-template-columns:1fr}.feature{min-height:145px}.gallery{grid-template-rows:155px 120px 120px;gap:8px}.note-panel,.mood-panel,.player{padding:16px}.login-orbit{width:290px;height:290px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -52,7 +108,7 @@ footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;colo
 <header>
   <a class="brand" href="#home"><span class="brand-mark">✦</span> HASTI<span style="color:#c99bff">.</span></a>
   <nav>
-    <button class="active" data-scroll="home">خانه</button><button data-scroll="oracle">فال</button><button data-scroll="music">موزیک</button><button data-scroll="gallery">گالری</button><button data-scroll="journal">دفتر من</button>
+    <button class="active" data-scroll="home">خانه</button><button data-scroll="oracle">فال</button><button data-scroll="music">موزیک</button><button data-page="gallery">گالری</button><button data-scroll="journal">دفتر من</button>
   </nav>
   <button class="nav-action" id="logoutBtn" title="خروج از حساب">خروج</button>
 </header>
@@ -62,7 +118,7 @@ footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;colo
     <div class="eyebrow"><i class="live-dot"></i> YOUR PERSONAL UNIVERSE · EST. IN DREAMS</div>
     <h2>فراتر از<br><span class="gradient">تصور تو.</span></h2>
     <p class="hero-copy">به دنیایی خوش اومدی که برای معمولی بودن ساخته نشده. اینجا هر ستاره یه رازه، هر قاب یه خاطره‌ست و قصه‌ی اصلی… قصه‌ی خود توئه. نفس عمیق بکش؛ به جهان خودت خوش اومدی.</p>
-    <div class="hero-actions"><button class="primary" data-scroll="oracle">✨ پیام امروز من</button><button class="ghost" data-scroll="gallery">ورود به خاطره‌ها ↗</button></div>
+    <div class="hero-actions"><button class="primary" data-scroll="oracle">✨ پیام امروز من</button><button class="ghost" data-page="gallery">ورود به گالری اختصاصی ↗</button></div>
     <div class="hero-meta"><div><b>∞</b>بی‌نهایت احتمال</div><div><b>01</b>جهان اختصاصی</div><div><b>✧</b>فقط برای تو</div></div>
   </div>
   <div class="stage"><div class="halo"></div><div class="planet"><span class="planet-symbol">✧</span></div><div class="orbit-tag tag-a">✦ یک اتفاق قشنگ نزدیکه</div><div class="orbit-tag tag-b">☾ به ندای قلبت گوش کن</div><div class="orbit-tag tag-c">✧ تو خودِ جادویی</div></div>
@@ -98,21 +154,29 @@ footer{padding:40px 0 55px;border-top:1px solid #ffffff12;text-align:center;colo
   </div>
 </section>
 
-<section class="section" id="gallery">
-  <div class="section-head reveal"><div><div class="kicker">03 / THE VISUAL DIARY</div><h2>تکه‌هایی از دنیای تو</h2></div><p class="section-desc">هر عکس یک پنجره‌ست به یک لحظه. روی هر قاب بزن تا تمام‌صفحه تماشاش کنی.</p></div>
-  <div class="gallery reveal" id="galleryGrid">
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-55-59.jpg" alt="خاطره ۱"><span>THE MAIN CHARACTER</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-05.jpg" alt="خاطره ۲"><span>MOONLIGHT</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-07.jpg" alt="خاطره ۳"><span>YOUR DREAMS</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-08.jpg" alt="خاطره ۴"><span>ANOTHER GALAXY</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-11.jpg" alt="خاطره ۵"><span>SOFT MOMENTS</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-15.jpg" alt="خاطره ۶"><span>AFTERGLOW</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-17.jpg" alt="خاطره ۷"><span>DAYDREAM</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-20.jpg" alt="خاطره ۸"><span>THE LITTLE THINGS</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-22.jpg" alt="خاطره ۹"><span>INTO THE BLUE</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-32.jpg" alt="خاطره ۱۰"><span>VELVET NIGHT</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-36.jpg" alt="خاطره ۱۱"><span>INFINITE</span></div>
-    <div class="gallery-tile"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-40.jpg" alt="خاطره ۱۲"><span>ALWAYS YOU</span></div>
+<section id="gallery" class="gallery-page" aria-label="گالری اختصاصی">
+  <div class="gallery-page-inner">
+    <div class="gallery-topline"><button class="gallery-back" id="galleryBack">← بازگشت به جهان من</button><span class="gallery-edition">HASTI ARCHIVE · VOL. 001</span></div>
+    <div class="gallery-hero">
+      <div class="gallery-hero-copy"><div class="kicker">03 / THE PRIVATE ARCHIVE</div><h2>خاطره‌ها،<br><span class="gradient">در مدارِ تو.</span></h2><p>اینجا گالری معمولی نیست؛ آرشیو لحظه‌هایی‌ست که ارزش دوباره دیدن دارن. هر قاب رو باز کن، تمام‌صفحه تماشاش کن و قاب‌های محبوبت رو ستاره‌دار کن.</p></div>
+      <div class="gallery-orbit-art"><div class="gallery-orbit-ring ring-one"></div><div class="gallery-orbit-ring ring-two"></div><div class="gallery-orbit-core">✧</div><span class="gallery-float gf-one">12 FRAMES</span><span class="gallery-float gf-two">YOUR MEMORIES</span></div>
+    </div>
+    <div class="gallery-toolbar"><div><div class="gallery-counter"><b id="galleryCount">12</b><span>قاب در آرشیو</span></div><div class="gallery-hint">یک قاب را انتخاب کن تا وارد لحظه‌اش شوی</div></div><div class="gallery-filters"><button class="gallery-filter active" data-filter="all">همه قاب‌ها</button><button class="gallery-filter" data-filter="favorites">نشان‌شده‌ها <span>♡</span></button></div></div>
+    <div class="gallery-grid" id="galleryGrid">
+      <article class="gallery-card tall" data-index="01"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-55-59.jpg" alt="خاطره ۱"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 001 · HASTI ARCHIVE</small><b>THE MAIN CHARACTER</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="02"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-05.jpg" alt="خاطره ۲"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 002</small><b>MOONLIGHT</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card wide" data-index="03"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-07.jpg" alt="خاطره ۳"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 003</small><b>YOUR DREAMS</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="04"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-08.jpg" alt="خاطره ۴"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 004</small><b>ANOTHER GALAXY</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card tall" data-index="05"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-11.jpg" alt="خاطره ۵"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 005</small><b>SOFT MOMENTS</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="06"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-15.jpg" alt="خاطره ۶"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 006</small><b>AFTERGLOW</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="07"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-17.jpg" alt="خاطره ۷"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 007</small><b>DAYDREAM</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card wide" data-index="08"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-20.jpg" alt="خاطره ۸"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 008</small><b>THE LITTLE THINGS</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="09"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-22.jpg" alt="خاطره ۹"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 009</small><b>INTO THE BLUE</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="10"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-32.jpg" alt="خاطره ۱۰"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 010</small><b>VELVET NIGHT</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card tall" data-index="11"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-36.jpg" alt="خاطره ۱۱"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 011</small><b>INFINITE</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+      <article class="gallery-card" data-index="12"><img loading="lazy" src="https://aqdmhnukhdharxpsocgb.supabase.co/storage/v1/object/public/H.H/photo_2026-12-07_19-56-40.jpg" alt="خاطره ۱۲"><div class="gallery-shade"></div><div class="gallery-card-meta"><small>FRAME 012</small><b>ALWAYS YOU</b></div><button class="favorite-btn" aria-label="نشان‌کردن">♡</button><button class="zoom-btn" aria-label="بزرگ‌نمایی">↗</button></article>
+    </div>
+    <div class="gallery-endnote"><span>✦</span> END OF THIS CHAPTER <span>✦</span><p>بعضی لحظه‌ها هیچ‌وقت قدیمی نمی‌شن.</p></div>
   </div>
 </section>
 
@@ -190,7 +254,11 @@ function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>1||
 
 // Navigation and scroll reveals
 $$('[data-scroll]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'})));
-const sections=['home','oracle','music','gallery','journal'];addEventListener('scroll',()=>{let cur='home';for(const id of sections){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.42)cur=id}$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.scroll===cur))});
+function openGallery(){ $('#gallery').classList.add('open');document.body.style.overflow='hidden';window.scrollTo({top:0,behavior:'instant'});$$('nav button').forEach(b=>b.classList.remove('active')); }
+function closeGallery(){ $('#gallery').classList.remove('open');document.body.style.overflow='';document.getElementById('home').scrollIntoView({behavior:'smooth'});$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.scroll==='home')); }
+$$('[data-page="gallery"]').forEach(b=>b.addEventListener('click',openGallery));
+$('#galleryBack').addEventListener('click',closeGallery);
+const sections=['home','oracle','music','journal'];addEventListener('scroll',()=>{let cur='home';for(const id of sections){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.42)cur=id}$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.scroll===cur))});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});$$('.reveal').forEach(el=>observer.observe(el));
 
 // Oracle / tarot
@@ -215,7 +283,17 @@ $('#muteBtn').addEventListener('click',()=>{audio.muted=!audio.muted;$('#muteBtn
 $('#restartBtn').addEventListener('click',()=>{audio.currentTime=0;audio.play().then(()=>{$('#playBtn').textContent='Ⅱ';$('#album').classList.add('playing')}).catch(()=>{})});
 
 // Gallery lightbox
-$('#galleryGrid').addEventListener('click',e=>{const img=e.target.closest('img');if(!img)return;$('#lightbox img').src=img.src;$('#lightbox').classList.add('open')});
+const favorites=new Set(JSON.parse(localStorage.getItem('hasti-gallery-favorites')||'[]'));
+function paintFavorites(){ $$('.gallery-card').forEach(card=>{const id=card.dataset.index;const b=card.querySelector('.favorite-btn');const on=favorites.has(id);b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';card.classList.toggle('is-favorite',on)}); }
+paintFavorites();
+$('#galleryGrid').addEventListener('click',e=>{
+ const card=e.target.closest('.gallery-card');if(!card)return;
+ if(e.target.closest('.favorite-btn')){const id=card.dataset.index;if(favorites.has(id))favorites.delete(id);else favorites.add(id);localStorage.setItem('hasti-gallery-favorites',JSON.stringify([...favorites]));paintFavorites();filterGallery();return}
+ const img=card.querySelector('img');if(img){$('#lightbox img').src=img.src;$('#lightbox').classList.add('open')}
+});
+let galleryFilter='all';
+function filterGallery(){let shown=0;$$('.gallery-card').forEach(card=>{const visible=galleryFilter==='all'||favorites.has(card.dataset.index);card.style.display=visible?'':'none';if(visible)shown++});$('#galleryCount').textContent=shown}
+$$('.gallery-filter').forEach(b=>b.addEventListener('click',()=>{$$('.gallery-filter').forEach(x=>x.classList.toggle('active',x===b));galleryFilter=b.dataset.filter;filterGallery()}));
 $('#closeLightbox').addEventListener('click',()=>$('#lightbox').classList.remove('open'));
 $('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('#lightbox').classList.remove('open')});
 
